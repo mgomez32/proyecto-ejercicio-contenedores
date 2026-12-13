@@ -1,0 +1,48 @@
+services:
+  # Aplicación FastAPI: la imagen se construye al ejecutar docker compose
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: estudiantes-app
+    ports:
+      - "8080:8080"
+    environment:
+      # El hostname "db" es el nombre del servicio de base de datos
+      - DATABASE_URL=postgresql+psycopg2://pontia:pontia@db:5432/master
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - estudiantes-net
+    restart: unless-stopped
+
+  # Base de datos PostgreSQL con volumen persistente
+  db:
+    image: postgres:16-alpine
+    container_name: estudiantes-db
+    environment:
+      - POSTGRES_USER=pontia
+      - POSTGRES_PASSWORD=pontia
+      - POSTGRES_DB=master
+    volumes:
+      - estudiantes-data:/var/lib/postgresql/data
+    networks:
+      - estudiantes-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pontia -d master"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+# Red personalizada compartida por los dos servicios
+networks:
+  estudiantes-net:
+    name: estudiantes-net
+    driver: bridge
+
+# Volumen con nombre personalizado para los datos de PostgreSQL
+volumes:
+  estudiantes-data:
+    name: estudiantes-data

@@ -1,0 +1,17 @@
+[
+  {
+    "nombre": "Ana",
+    "apellidos": "García López",
+    "email": "ana.garcia@example.com"
+  },
+  {
+    "nombre": "Carlos",
+    "apellidos": "Martínez Ruiz",
+    "email": "carlos.martinez@example.com"
+  },
+  {
+    "nombre": "Lucía",
+    "apellidos": "Fernández Gómez",
+    "email": "lucia.fernandez@example.com"
+  }
+]
